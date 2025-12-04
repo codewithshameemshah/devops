@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-html
+  namespace: devops
+data:
+  index.html: |
+    <html>
+      <body>
+        <h1>Frontend Page</h1>
+        <p>Backend API response will load here via JavaScript.</p>
+        <script>
+          fetch("http://backend-service.devops.svc.cluster.local:5000/api")
+            .then(response => response.json())
+            .then(data => document.write("<pre>" + JSON.stringify(data) + "</pre>"));
+        </script>
+      </body>
+    </html>

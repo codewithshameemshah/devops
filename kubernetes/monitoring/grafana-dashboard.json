@@ -1,0 +1,25 @@
+{
+  "annotations": {"list": []},
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Frontend CPU (sample)",
+      "targets": [
+        {"expr": "sum by (pod) (rate(container_cpu_usage_seconds_total[5m])) * 100", "refId": "A"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+    },
+    {
+      "type": "graph",
+      "title": "Backend Requests/Error Rate (sample)",
+      "targets": [
+        {"expr": "rate(http_requests_total[5m])", "refId": "A"},
+        {"expr": "rate(http_requests_total{status=~\"5..\"}[5m])", "refId": "B"}
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    }
+  ],
+  "schemaVersion": 16,
+  "title": "Microservices Overview (sample)",
+  "version": 1
+}

@@ -1,0 +1,34 @@
+groups:
+  - name: microservices.rules
+    rules:
+      - alert: PodRestartFrequencyHigh
+        expr: increase(kube_pod_container_status_restarts_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pod restart detected in the last 5 minutes"
+
+      - alert: HighCPUUsage
+        expr: sum by (pod) (rate(container_cpu_usage_seconds_total[5m])) * 100 > 80
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High CPU usage (>80%) for a pod"
+
+      - alert: HighMemoryUsage
+        expr: sum by (pod) (container_memory_usage_bytes) / sum by (pod) (container_spec_memory_limit_bytes) * 100 > 80
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High Memory usage (>80%) for a pod"
+
+      - alert: ServiceDown
+        expr: absent(up{job="microservices"} == 1)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "A microservice appears down (no /metrics scrapeable)"
